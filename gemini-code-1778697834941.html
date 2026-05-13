@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hanoo Pro Orbit</title>
+    <style>
+        :root {
+            --bg: #050505;
+            --card: #121212;
+            --accent: #007BFF;
+            --neon: #00e5ff;
+            --text: #ffffff;
+            --dim: #777;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            line-height: 1.6;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 450px;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+            background: radial-gradient(circle at top right, #001f3f, transparent);
+        }
+
+        header {
+            margin-bottom: 30px;
+            padding-top: 20px;
+        }
+
+        .welcome {
+            font-size: 34px;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #fff, var(--neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .main-card {
+            background: linear-gradient(145deg, #001a33, #000c1a);
+            border-radius: 24px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            margin-bottom: 30px;
+        }
+
+        .section-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--neon);
+            margin-bottom: 15px;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .task-item {
+            background: var(--card);
+            padding: 18px 20px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            user-select: none;
+        }
+
+        .task-item:active { transform: scale(0.97); }
+
+        .task-item.completed {
+            background: rgba(0, 123, 255, 0.1);
+            border-color: var(--accent);
+            opacity: 0.7;
+        }
+
+        .task-item.completed span {
+            text-decoration: line-through;
+            color: var(--dim);
+        }
+
+        .sleep-module {
+            background: #0f0f0f;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 30px;
+            border: 1px dashed #333;
+        }
+
+        .btn-action {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 14px;
+            width: 100%;
+            font-weight: 700;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+            cursor: pointer;
+        }
+
+        .prayer-grid {
+            display: grid;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .prayer-row {
+            background: rgba(255,255,255,0.03);
+            padding: 14px 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+        }
+
+        .time-tag { color: var(--neon); font-weight: 600; }
+    </style>
+</head>
+<body>
+
+<div class="app-shell">
+    <header>
+        <div style="font-size: 12px; color: var(--dim); font-weight: bold;">STUDY BUDDY</div>
+        <h1 class="welcome">Hi Hanoo</h1>
+    </header>
+
+    <div class="main-card">
+        <span style="font-size: 12px; opacity: 0.6;">المادة القادمة</span>
+        <h2 id="exam-name" style="margin: 10px 0; font-size: 24px;">تحميل الجدول...</h2>
+        <div id="timer" style="font-weight: bold; color: var(--neon); font-size: 18px;"></div>
+    </div>
+
+    <span class="section-label">خطة اليوم</span>
+    <div class="task-list">
+        <div class="task-item" onclick="this.classList.toggle('completed')">
+            <span>مذاكرة 4 ساعات مركزة</span>
+            <div class="status-dot"></div>
+        </div>
+        <div class="task-item" onclick="this.classList.toggle('completed')">
+            <span>حل تدريبات شاملة</span>
+            <div class="status-dot"></div>
+        </div>
+        <div class="task-item" onclick="this.classList.toggle('completed')">
+            <span>شرب 3 لتر مياه</span>
+            <div class="status-dot"></div>
+        </div>
+    </div>
+
+    <div class="sleep-module">
+        <span class="section-label" style="margin-bottom: 5px;">Sleep Cycles</span>
+        <p style="font-size: 13px; color: var(--dim); margin-bottom: 15px;">احسبي وقت الصحيان عشان الدماغ تبقى فايقة</p>
+        <button class="btn-action" onclick="calcSleep()">تحليل دورة النوم</button>
+        <div id="sleep-output" style="margin-top: 15px; text-align: center; font-size: 14px;"></div>
+    </div>
+
+    <span class="section-label" style="margin-top: 40px;">مواقيت الصلاة - أسيوط</span>
+    <div class="prayer-grid">
+        <div class="prayer-row"><span>الفجر</span><span class="time-tag">04:15 AM</span></div>
+        <div class="prayer-row"><span>الظهر</span><span class="time-tag">12:05 PM</span></div>
+        <div class="prayer-row"><span>العصر</span><span class="time-tag">03:35 PM</span></div>
+        <div class="prayer-row"><span>المغرب</span><span class="time-tag">06:45 PM</span></div>
+        <div class="prayer-row"><span>العشاء</span><span class="time-tag">08:10 PM</span></div>
+    </div>
+</div>
+
+<script>
+    const examData = [
+        { title: "اللغة الأجنبية الأولى", time: new Date("May 16, 2026 08:00:00") },
+        { title: "تطبيقات الرياضيات", time: new Date("May 17, 2026 08:00:00") },
+        { title: "اللغة العربية", time: new Date("May 18, 2026 08:00:00") },
+        { title: "الكيمياء / علم النفس", time: new Date("May 19, 2026 08:00:00") },
+        { title: "الفيزياء / الجغرافيا", time: new Date("May 20, 2026 08:00:00") },
+        { title: "التاريخ / الرياضة البحته", time: new Date("May 21, 2026 08:00:00") }
+    ];
+
+    function runClock() {
+        const now = new Date();
+        const activeExam = examData.find(e => e.time > now);
+
+        if (activeExam) {
+            document.getElementById('exam-name').innerText = activeExam.title;
+            const diff = activeExam.time - now;
+            const d = Math.floor(diff / 86400000);
+            const h = Math.floor((diff % 86400000) / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            document.getElementById('timer').innerText = `باقي ${d} يوم و ${h} ساعة و ${m} دقيقة`;
+        } else {
+            document.getElementById('exam-name').innerText = "تمت المهمة بنجاح!";
+            document.getElementById('timer').innerText = "بالتوفيق يا دكتورة";
+        }
+    }
+
+    function calcSleep() {
+        const now = new Date();
+        const cycle1 = new Date(now.getTime() + 375 * 60000); // 6h 15m
+        const cycle2 = new Date(now.getTime() + 465 * 60000); // 7h 45m
+        
+        const format = t => t.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        document.getElementById('sleep-output').innerHTML = 
+            `<div style="color:var(--neon)">أفضل مواعيد للصحيان:</div> 
+             <div style="font-size:18px; margin-top:5px;">${format(cycle1)} أو ${format(cycle2)}</div>`;
+    }
+
+    setInterval(runClock, 1000);
+    runClock();
+</script>
+
+</body>
+</html>
